@@ -1,0 +1,20 @@
+{
+  "name": "microservices-root",
+  "version": "1.0.0",
+  "description": "Microservices with Bun and Elysia",
+  "scripts": {
+    "install:all": "cd gateway && bun install && cd ../user-service && bun install && cd ../order-service && bun install",
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop all",
+    "restart": "pm2 restart all",
+    "delete": "pm2 delete all",
+    "logs": "pm2 logs",
+    "status": "pm2 status",
+    "dev:gateway": "cd gateway && bun run src/index.ts",
+    "dev:user": "cd user-service && bun run src/index.ts",
+    "dev:order": "cd order-service && bun run src/index.ts"
+  },
+  "dependencies": {
+    "pm2": "^5.3.0"
+  }
+}
